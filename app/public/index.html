@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vidscope</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<script src="/vendor/marked.js" defer></script>
+<script src="/vendor/purify.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <button class="brand" id="go-home" title="Home">vid<span>scope</span></button>
+  <form class="new" id="new-form" autocomplete="off">
+    <input id="new-source" type="text" placeholder="Paste a TikTok, Instagram, Facebook or YouTube link" spellcheck="false">
+    <div class="seg" id="new-mode" role="radiogroup" aria-label="Mode">
+      <button type="button" data-mode="full" class="on" title="Style and info in one report">Full</button>
+      <button type="button" data-mode="style" title="How it's made and said. No web research. Cheapest.">Style</button>
+      <button type="button" data-mode="info" title="Everything it teaches, with verified links and a completeness check">Info</button>
+      <button type="button" data-mode="both" title="Style and info as two reports">Both</button>
+    </div>
+    <button type="button" class="ghost" id="new-more" title="Focus question and options">Options</button>
+    <button type="submit" class="primary" id="new-go">Analyze</button>
+    <label class="ghost file-btn" title="Analyze a video file from your Mac">Upload video<input type="file" id="new-file" accept="video/*" hidden></label>
+  </form>
+  <div class="usage" id="usage" title="Estimated plan usage (Claude Code's API-rate math)"></div>
+</header>
+<div class="new-options hidden" id="new-options">
+  <input id="new-focus" type="text" placeholder="Optional focus: a question or angle Claude answers first (e.g. how does the DM funnel work)">
+  <label class="check"><input type="checkbox" id="new-fresh"> Redo from scratch (download and scan again)</label>
+</div>
+
+<div class="layout">
+  <aside class="side">
+    <div class="side-section" id="jobs-section">
+      <h3>Running</h3>
+      <div id="jobs"></div>
+    </div>
+    <div class="side-section grow">
+      <div class="side-head">
+        <h3>Library</h3>
+        <input id="lib-filter" type="search" placeholder="Filter">
+      </div>
+      <div id="library" class="list"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-head">
+        <h3>Create</h3>
+        <button class="small" id="new-create">New</button>
+      </div>
+      <div id="chats" class="list"></div>
+    </div>
+    <button class="side-link" id="open-context">My context <span id="context-dot" class="dot hidden"></span></button>
+    <button class="side-link" id="open-connections">Connections</button>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+</body>
+</html>
